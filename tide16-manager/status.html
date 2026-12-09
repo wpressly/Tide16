@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0d0d0f">
+<title>TIDE16 — STATUS</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="chassis">
+
+  <div class="sticky-top">
+    <header class="rack-header">
+      <div class="brand">
+        <span class="brand-mark">◈</span>
+        <span class="brand-name">TIDE16 — REMOTE</span>
+      </div>
+      <div class="conn-block">
+        <span class="conn-dot" id="connDot"></span>
+        <span class="conn-label" id="connLabel">CONNECTING</span>
+        <button class="gear-btn" id="themeBtn" aria-label="Toggle light/dark theme">◐</button>
+        <button class="gear-btn" id="gearBtn" aria-label="Connection settings">⚙</button>
+      </div>
+    </header>
+
+    <div class="host-drawer" id="hostDrawer">
+      <label class="host-label" for="hostInput">TIDE16 ADDRESS</label>
+      <div class="host-row">
+        <input type="text" id="hostInput" class="host-input" placeholder="minidsp-tide.local" autocapitalize="off" autocorrect="off" spellcheck="false">
+        <button class="host-save" id="hostSave">SET</button>
+      </div>
+      <p class="host-hint">Hostname or IP of the Tide16 on your network. Default: minidsp-tide.local</p>
+    </div>
+
+    <nav class="tabbar">
+      <a href="index.html" class="tab">CONTROL</a>
+      <a href="status.html" class="tab active">STATUS</a>
+      <a href="diag.html" class="tab">DIAGNOSTICS</a>
+    </nav>
+  </div>
+
+  <main class="panel">
+
+    <section class="strip">
+      <span class="field-label">COORDINATOR</span>
+      <div class="kv-grid">
+        <div class="kv"><span class="k">STATE</span><span class="v" id="stCoordinator">—</span></div>
+        <div class="kv"><span class="k">IP (WIRED)</span><span class="v" id="stIp">—</span></div>
+      </div>
+    </section>
+
+    <section class="strip">
+      <span class="field-label">STREAM &amp; DECODER</span>
+      <div class="kv-grid" id="streamGrid">
+        <!-- injected -->
+      </div>
+    </section>
+
+    <section class="strip">
+      <span class="field-label">DIRAC LIVE</span>
+      <div class="kv-grid">
+        <div class="kv"><span class="k">FILTER SLOT</span><span class="v" id="stDiracSlot">—</span></div>
+        <div class="kv"><span class="k">PROCESSING</span><span class="v" id="stDiracEnabled">—</span></div>
+        <div class="kv"><span class="k">GAIN CORR.</span><span class="v" id="stDiracGain">—</span></div>
+        <div class="kv"><span class="k">DELAY CORR.</span><span class="v" id="stDiracDelay">—</span></div>
+        <div class="kv"><span class="k">MEASURING</span><span class="v" id="stDiracMeasuring">—</span></div>
+      </div>
+      <p class="dirac-note" id="stDiracNote" hidden>
+        Gain/Delay Corr may be unreliable while Processing is off.
+      </p>
+    </section>
+
+    <section class="strip">
+      <span class="field-label">SPEAKER LAYOUT</span>
+      <div class="kv-grid">
+        <div class="kv"><span class="k">CONFIGURATION</span><span class="v" id="stSpeakerConfig">—</span></div>
+      </div>
+      <div class="port-table" id="portTable"><!-- injected --></div>
+    </section>
+
+    <section class="strip">
+      <span class="field-label">OUTPUT METERING (dB)</span>
+      <div class="meter-table" id="meterTable"><!-- injected --></div>
+    </section>
+
+    <section class="strip">
+      <span class="field-label">BLUETOOTH</span>
+      <div class="kv-grid">
+        <div class="kv"><span class="k">PAIRED</span><span class="v" id="stBtPaired">—</span></div>
+        <div class="kv"><span class="k">PLAYING</span><span class="v" id="stBtPlaying">—</span></div>
+        <div class="kv"><span class="k">TITLE</span><span class="v" id="stBtTitle">—</span></div>
+        <div class="kv"><span class="k">ARTIST</span><span class="v" id="stBtArtist">—</span></div>
+      </div>
+    </section>
+
+    <section class="strip">
+      <span class="field-label">RAW EVENT LOG</span>
+      <div class="log" id="eventLog"></div>
+    </section>
+
+  </main>
+
+  <footer class="rack-footer">
+    <span id="ipLabel">—</span>
+    <span class="dot-sep">·</span>
+    <span id="statusLabel">—</span>
+    <a href="https://github.com/wpressly/tide16-remote/issues" target="_blank" rel="noopener" class="footer-link">FEEDBACK</a>
+    <span class="dot-sep">·</span>
+    <a href="https://ko-fi.com/wpressly" target="_blank" rel="noopener" class="kofi-link">☕ BUY ME A KO-FI</a>
+  </footer>
+
+</div>
+
+<script src="tide.js"></script>
+<script src="status.js"></script>
+</body>
+</html>

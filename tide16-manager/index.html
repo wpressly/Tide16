@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0d0d0f">
+<title>TIDE16 — CONTROL</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="chassis">
+
+  <div class="sticky-top">
+    <!-- ===== HEADER / CONNECTION STRIP ===== -->
+    <header class="rack-header">
+      <div class="brand">
+        <span class="brand-mark">◈</span>
+        <span class="brand-name">TIDE16 — REMOTE</span>
+      </div>
+      <div class="conn-block">
+        <span class="conn-dot" id="connDot"></span>
+        <span class="conn-label" id="connLabel">CONNECTING</span>
+        <button class="gear-btn" id="themeBtn" aria-label="Toggle light/dark theme">◐</button>
+        <button class="gear-btn" id="gearBtn" aria-label="Connection settings">⚙</button>
+      </div>
+    </header>
+
+    <div class="host-drawer" id="hostDrawer">
+      <label class="host-label" for="hostInput">TIDE16 ADDRESS</label>
+      <div class="host-row">
+        <input type="text" id="hostInput" class="host-input" placeholder="minidsp-tide.local" autocapitalize="off" autocorrect="off" spellcheck="false">
+        <button class="host-save" id="hostSave">SET</button>
+      </div>
+      <p class="host-hint">Hostname or IP of the Tide16 on your network. Default: minidsp-tide.local</p>
+    </div>
+
+    <nav class="tabbar">
+      <a href="index.html" class="tab active">CONTROL</a>
+      <a href="status.html" class="tab">STATUS</a>
+      <a href="diag.html" class="tab">DIAGNOSTICS</a>
+    </nav>
+  </div>
+
+  <main class="panel">
+
+    <!-- ===== NOW PLAYING STRIP ===== -->
+    <section class="strip strip-now">
+      <div class="strip-row">
+        <div class="field">
+          <span class="field-label">SOURCE</span>
+          <span class="field-value" id="nowSource">—</span>
+        </div>
+        <div class="field">
+          <span class="field-label">PRESET</span>
+          <span class="field-value" id="nowPreset">—</span>
+        </div>
+      </div>
+      <div class="strip-row strip-row-decoder">
+        <div class="field field-decoder">
+          <span class="field-label">DECODER</span>
+          <span class="field-value small" id="nowDecoder">—</span>
+        </div>
+        <div class="field field-dirac">
+          <span class="field-label">DIRAC</span>
+          <span class="field-value small" id="nowDirac">—</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== VU METER ===== -->
+    <section class="strip strip-meter">
+      <span class="field-label">OUTPUT LEVEL</span>
+      <div class="meter-rack" id="meterRack"><!-- bars injected --></div>
+    </section>
+
+    <!-- ===== VOLUME ===== -->
+    <section class="strip strip-volume">
+      <div class="vol-readout">
+        <span class="vol-db" id="volDbReadout">—.– dB</span>
+        <button class="mute-btn" id="muteBtn" aria-pressed="false">
+          <span class="mute-glyph">⏻</span> MUTE
+        </button>
+      </div>
+      <div class="vol-slider-row">
+        <button class="vol-nudge-btn" id="volDownBtn" aria-label="Volume down">−</button>
+        <input type="range" id="volSlider" class="vol-slider"
+               min="-60" max="0" step="0.5" value="-30">
+        <button class="vol-nudge-btn" id="volUpBtn" aria-label="Volume up">+</button>
+      </div>
+      <div class="vol-ticks">
+        <span>−60</span><span>−45</span><span>−30</span><span>−15</span><span>0 dB</span>
+      </div>
+    </section>
+
+    <!-- ===== SOURCES ===== -->
+    <section class="strip">
+      <span class="field-label">INPUT SOURCE</span>
+      <div class="btn-grid" id="sourceGrid"><!-- injected --></div>
+    </section>
+
+    <!-- ===== PRESETS ===== -->
+    <section class="strip">
+      <span class="field-label">PRESETS</span>
+      <div class="btn-grid" id="presetGrid"><!-- injected --></div>
+      <p class="hint-note">More presets will appear here as you add them in Device Console.</p>
+    </section>
+
+    <!-- ===== SCENES ===== -->
+    <section class="strip">
+      <span class="field-label">SCENES</span>
+      <div class="btn-grid" id="sceneGrid"><!-- injected --></div>
+    </section>
+
+    <!-- ===== DIRAC ===== -->
+    <section class="strip">
+      <span class="field-label">DIRAC LIVE</span>
+      <div class="slot-row">
+        <span class="slot-label">FILTER SLOT</span>
+        <div class="slot-control">
+          <button class="slot-btn" id="slotDownBtn" aria-label="Previous filter slot">‹</button>
+          <span class="slot-value" id="slotValue">—</span>
+          <button class="slot-btn" id="slotUpBtn" aria-label="Next filter slot">›</button>
+        </div>
+      </div>
+      <div class="dirac-row">
+        <button class="toggle-btn" id="diracEnabled" data-key="enabled">PROCESSING: —</button>
+        <button class="toggle-btn" id="diracGain" data-key="gain">GAIN: —</button>
+        <button class="toggle-btn" id="diracDelay" data-key="delay">DELAY: —</button>
+      </div>
+      <p class="dirac-note" id="diracNote" hidden>
+        Gain/Delay Corr status may be unreliable while Processing is off — try enabling Processing first if toggling has no effect.
+      </p>
+    </section>
+
+    <!-- ===== BLUETOOTH ===== -->
+    <section class="strip">
+      <span class="field-label">BLUETOOTH</span>
+      <div class="bt-row">
+        <span class="bt-status" id="btStatus">NOT PAIRED</span>
+        <button class="pair-btn" id="btPairBtn">PAIR</button>
+      </div>
+      <div class="bt-track" id="btTrack"></div>
+    </section>
+
+    <!-- ===== SYSTEM ===== -->
+    <section class="strip strip-system">
+      <span class="field-label">SYSTEM</span>
+      <div class="sys-row">
+        <button class="sys-btn" id="rebootBtn">REBOOT</button>
+        <button class="sys-btn danger" id="shutdownBtn">SHUTDOWN</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="rack-footer">
+    <span id="ipLabel">—</span>
+    <span class="dot-sep">·</span>
+    <span id="statusLabel">—</span>
+    <a href="https://github.com/wpressly/tide16-remote/issues" target="_blank" rel="noopener" class="footer-link">FEEDBACK</a>
+    <span class="dot-sep">·</span>
+    <a href="https://ko-fi.com/wpressly" target="_blank" rel="noopener" class="kofi-link">☕ BUY ME A KO-FI</a>
+  </footer>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="tide.js"></script>
+<script src="control.js"></script>
+</body>
+</html>

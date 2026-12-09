@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0d0d0f">
+<title>TIDE16 — DIAGNOSTICS</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="diag.css">
+</head>
+<body>
+
+<div class="chassis">
+
+  <div class="sticky-top">
+    <header class="rack-header">
+      <div class="brand">
+        <span class="brand-mark">◈</span>
+        <span class="brand-name">TIDE16 — REMOTE</span>
+      </div>
+      <div class="conn-block">
+        <span class="conn-dot" id="connDot"></span>
+        <span class="conn-label" id="connLabel">CONNECTING</span>
+        <button class="gear-btn" id="themeBtn" aria-label="Toggle light/dark theme">◐</button>
+        <button class="gear-btn" id="gearBtn" aria-label="Connection settings">⚙</button>
+      </div>
+    </header>
+
+    <div class="host-drawer" id="hostDrawer">
+      <label class="host-label" for="hostInput">TIDE16 ADDRESS</label>
+      <div class="host-row">
+        <input type="text" id="hostInput" class="host-input" placeholder="minidsp-tide.local" autocapitalize="off" autocorrect="off" spellcheck="false">
+        <button class="host-save" id="hostSave">SET</button>
+      </div>
+      <p class="host-hint">Hostname or IP of the Tide16 on your network. Default: minidsp-tide.local</p>
+    </div>
+
+    <nav class="tabbar">
+      <a href="index.html" class="tab">CONTROL</a>
+      <a href="status.html" class="tab">STATUS</a>
+      <a href="diag.html" class="tab active">DIAGNOSTICS</a>
+    </nav>
+  </div>
+
+  <main class="panel">
+
+    <!-- ===== ACTIONS ===== -->
+    <section class="strip">
+      <span class="field-label">OVERHEAD / ATMOS CHECK</span>
+      <p class="hint-note diag-lead">The full diagnostic runs as soon as the page connects. Then play a title you know is Dolby Atmos and press <b>CAPTURE</b> while it plays. Capture samples every output for about 5 seconds and checks whether the height channels are getting signal.</p>
+      <div class="sys-row diag-actions">
+        <button class="sys-btn" id="btnDiag" disabled>RUN DIAGNOSTIC</button>
+        <button class="sys-btn diag-primary" id="btnCapture" disabled>CAPTURE DURING PLAYBACK</button>
+        <button class="sys-btn" id="btnExport" disabled>EXPORT REPORT</button>
+      </div>
+      <p class="hint-note" id="diagTime"></p>
+    </section>
+
+    <!-- ===== FINDINGS ===== -->
+    <section class="strip">
+      <span class="field-label">FINDINGS</span>
+      <div id="findings"><div class="diag-finding info"><b>WAITING FOR CONNECTION</b><span>Findings appear here after the diagnostic runs.</span></div></div>
+    </section>
+
+    <!-- ===== HEIGHT MONITOR ===== -->
+    <section class="strip">
+      <span class="field-label">HEIGHT CHANNEL MONITOR</span>
+      <div class="diag-summary" id="heightSummary">
+        <div><span class="k">LAYOUT</span><span class="v" id="hsLayout">—</span></div>
+        <div><span class="k">HEIGHT OUTS</span><span class="v" id="hsCount">—</span></div>
+        <div><span class="k">BED PEAK</span><span class="v" id="hsBed">—</span></div>
+        <div><span class="k">HEIGHT PEAK</span><span class="v" id="hsHeight">—</span></div>
+      </div>
+      <div class="diag-meter-grid" id="meters"></div>
+      <div class="diag-toggles">
+        <label><input type="checkbox" id="meterOn"> LIVE (5/s)</label>
+        <button class="pill-btn diag-mini" id="btnResetPeaks">RESET PEAKS</button>
+      </div>
+      <p class="hint-note">Height outputs have a cyan outline. Each tile shows the current level and the peak since reset. Tap a tile to mark or unmark it as a height output, in case your output names aren't recognised. That choice is saved in this browser.</p>
+    </section>
+
+    <!-- ===== STREAM ===== -->
+    <section class="strip">
+      <span class="field-label">INCOMING STREAM (LIVE)</span>
+      <div class="kv-grid" id="streamGrid"><div class="kv"><span class="k">—</span><span class="v">no stream data yet</span></div></div>
+    </section>
+
+    <!-- ===== DEVICE STATE ===== -->
+    <section class="strip">
+      <span class="field-label">DEVICE STATE</span>
+      <div class="kv-grid" id="stateGrid"><div class="kv"><span class="k">—</span><span class="v">run the diagnostic</span></div></div>
+    </section>
+
+    <!-- ===== PRESET KEYS ===== -->
+    <section class="strip">
+      <span class="field-label">ATMOS-RELATED SETTINGS IN PRESET &amp; SCENES</span>
+      <pre class="diag-pre" id="presetKeys">—</pre>
+    </section>
+
+    <!-- ===== ENDPOINT RESULTS ===== -->
+    <section class="strip">
+      <span class="field-label">ENDPOINT RESULTS</span>
+      <div class="port-table" id="resTbl"></div>
+      <details class="diag-details"><summary>RAW RESPONSES</summary><pre class="diag-pre" id="rawAll">—</pre></details>
+    </section>
+
+    <!-- ===== LOG + CONSOLE ===== -->
+    <section class="strip">
+      <span class="field-label">LIVE LOG</span>
+      <div class="diag-toggles">
+        <label><input type="checkbox" id="hideMeter" checked> HIDE METER TRAFFIC</label>
+        <button class="pill-btn diag-mini" id="btnClear">CLEAR</button>
+      </div>
+      <div class="diag-log" id="log"></div>
+    </section>
+
+    <section class="strip">
+      <span class="field-label">REQUEST CONSOLE</span>
+      <select class="host-input diag-select" id="tpl">
+        <option value="">TEMPLATES…</option>
+        <option>{"endpoint":"get_stream_properties"}</option>
+        <option>{"endpoint":"get_output_speakers"}</option>
+        <option>{"endpoint":"get_speaker_config_number"}</option>
+        <option>{"endpoint":"get_current_preset"}</option>
+        <option>{"endpoint":"get_all_scenes"}</option>
+        <option>{"endpoint":"set_mute","value":false}</option>
+        <option>{"endpoint":"set_source","value":"hdmi1"}</option>
+        <option>{"endpoint":"set_source","value":"arc_earc"}</option>
+        <option>{"endpoint":"set_preset","id":1}</option>
+        <option>{"endpoint":"set_dirac_state","enabled":false}</option>
+        <option>{"endpoint":"set_dirac_state","enabled":true}</option>
+      </select>
+      <textarea class="host-input diag-raw" id="raw" spellcheck="false">{"endpoint":"poll"}</textarea>
+      <div class="sys-row"><button class="sys-btn" id="btnSend" disabled>SEND</button></div>
+      <p class="hint-note">Sends any JSON request. Requests starting with <b>set_</b> change the device. Reboot and shutdown ask you to confirm first.</p>
+    </section>
+
+  </main>
+
+  <footer class="rack-footer">
+    <span id="ipLabel">—</span>
+    <span class="dot-sep">·</span>
+    <span id="statusLabel">—</span>
+    <a href="https://github.com/wpressly/tide16-remote/issues" target="_blank" rel="noopener" class="footer-link">FEEDBACK</a>
+    <span class="dot-sep">·</span>
+    <a href="https://ko-fi.com/wpressly" target="_blank" rel="noopener" class="kofi-link">☕ BUY ME A KO-FI</a>
+  </footer>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="tide.js"></script>
+<script src="diag.js"></script>
+</body>
+</html>
