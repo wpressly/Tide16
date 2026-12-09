@@ -1,6 +1,6 @@
 # Tide16 Remote
 
-A lightweight, self-hosted web app for controlling a [miniDSP Tide16](https://www.minidsp.com/products/tide-series/tide16) from your phone — presets, scenes, sources, volume, mute, Dirac Live toggles, Bluetooth pairing, and live output metering — plus a full diagnostic **Status** page that exercises just about every read endpoint the Tide16's [WebSocket API](https://docs.minidsp.com/product-manuals/tide16/websocket-api/index.html) exposes.
+A lightweight, self-hosted web app - forked and modified from rocketale's - for controlling a [miniDSP Tide16](https://www.minidsp.com/products/tide-series/tide16) from your phone — presets, scenes, sources, volume, mute, Dirac Live toggles, Bluetooth pairing, and live output metering — plus a full diagnostic **Status** page that exercises just about every read endpoint the Tide16's [WebSocket API](https://docs.minidsp.com/product-manuals/tide16/websocket-api/index.html) exposes.
 
 No app store, no account, no cloud dependency. It's six static files talking directly to your Tide16 over your local network. "Add to Home Screen" on your phone and it behaves like a real app.
 
