@@ -4,15 +4,6 @@ A lightweight, self-hosted web app - forked and modified from rocketale's - for 
 
 No app store, no account, no cloud dependency. It's six static files talking directly to your Tide16 over your local network. "Add to Home Screen" on your phone and it behaves like a real app.
 
-<p>
-  <img src="docs/screenshot-control.png" height="1000" alt="Control page — dark theme">
-  <img src="docs/screenshot-status.png" height="1000" alt="Status page — dark theme">
-</p>
-<p>
-  <img src="docs/screenshot-control-light.png" height="1000" alt="Control page — light theme">
-  <img src="docs/screenshot-status-light.png" height="1000" alt="Status page — light theme">
-</p>
-
 ## Why this exists
 
 The Tide16's WebSocket API (port 5555) is genuinely capable — presets, scenes, real-time volume/mute, per-channel metering, Dirac state, Bluetooth, speaker config, and a full notification stream for staying in sync. But there's no first-party mobile control surface for it yet, and a lot of the community's momentum has gone toward Home Assistant integrations, which are great but can be a heavier lift if you just want a fast, dedicated remote on your phone.
