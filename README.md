@@ -2,6 +2,9 @@
 
 A lightweight, self-hosted web app - forked and modified from rocketale's - for controlling a [miniDSP Tide16](https://www.minidsp.com/products/tide-series/tide16) from your phone — presets, scenes, sources, volume, mute, Dirac Live toggles, Bluetooth pairing, and live output metering — plus a full diagnostic **Status** page that exercises just about every read endpoint the Tide16's [WebSocket API](https://docs.minidsp.com/product-manuals/tide16/websocket-api/index.html) exposes.
 
+Added to Rocketale's version:
+***The added tab for Diagnostics provides detailed logging, Atmos/Overhead/Height playback focused automated triage, stream triage and general config triage with the ability to use *get_* and *set_* .json injection to query and change configure playback on the fly. The export function will aid with captured stream and playback data for MiniDSP Development team to fast-track support of firmware fixes where data driven confirmation of bugs will rapidly increase uptake of real issues versus user configuration errors.***
+
 No app store, no account, no cloud dependency. It's six static files talking directly to your Tide16 over your local network. "Add to Home Screen" on your phone and it behaves like a real app.
 
 ## Why this exists
